@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Google service account key (sensitive)
+asb-fundraiser-55d08cefee50.json
+.env.local
