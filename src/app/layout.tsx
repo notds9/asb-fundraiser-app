@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Link from "next/link";
+import NavBar from "@/components/NavBar";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -30,34 +30,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         {/* Navigation */}
-        <nav className="bg-navy text-white shadow-lg">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center justify-between h-16">
-              <Link href="/" className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-carolina rounded-lg flex items-center justify-center font-bold text-sm">
-                  ASB
-                </div>
-                <span className="font-semibold text-lg hidden sm:block">
-                  Fundraiser Request Manager
-                </span>
-              </Link>
-              <div className="flex items-center gap-1 sm:gap-2">
-                <Link
-                  href="/"
-                  className="px-3 py-2 rounded-lg text-sm font-medium hover:bg-navy-light transition-colors"
-                >
-                  Dashboard
-                </Link>
-                <Link
-                  href="/settings"
-                  className="px-3 py-2 rounded-lg text-sm font-medium hover:bg-navy-light transition-colors"
-                >
-                  Settings
-                </Link>
-              </div>
-            </div>
-          </div>
-        </nav>
+        <NavBar />
 
         {/* Main Content */}
         <main className="flex-1">{children}</main>
