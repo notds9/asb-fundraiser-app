@@ -152,6 +152,7 @@ export default function RequestDetail() {
       setShowEmailPreview(false);
       setPendingAction(null);
       setPersonalNote('');
+      setNotes('');
       await fetchRequest();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
