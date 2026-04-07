@@ -57,6 +57,7 @@ export default function RequestDetail() {
             if (lookupData.contacts) {
               const c = lookupData.contacts;
               if (c.contactName) setContactName(c.contactName);
+              if (c.contactEmail) setContactEmail(c.contactEmail);
               if (c.advisorName) setAdvisorName(c.advisorName);
               if (c.advisorEmail) setAdvisorEmail(c.advisorEmail);
             }
@@ -195,6 +196,7 @@ export default function RequestDetail() {
       if (data.contacts) {
         const c = data.contacts;
         if (c.contactName) setContactName(c.contactName);
+        if (c.contactEmail) setContactEmail(c.contactEmail);
         if (c.advisorName) setAdvisorName(c.advisorName);
         if (c.advisorEmail) setAdvisorEmail(c.advisorEmail);
         setSuccessMessage('Contact info loaded from club directory!');

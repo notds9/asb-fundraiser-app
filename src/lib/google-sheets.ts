@@ -142,13 +142,14 @@ export async function addRequest(
   return fullRequest;
 }
 
-// Club directory columns: A=Status, B=Organization, C=Advisor, D=Advisor Email, E=President
+// Club directory columns: A=Status, B=Organization, C=Advisor, D=Advisor Email, E=President, F=President Email
 const CONTACTS_SHEET_NAME = process.env.CLUB_DIRECTORY_SHEET_NAME || 'Club Charters';
 
 export interface ClubContacts {
   advisorName: string;
   advisorEmail: string;
   contactName: string; // President name
+  contactEmail: string; // President email
 }
 
 export async function lookupClubContacts(organization: string): Promise<ClubContacts | null> {
@@ -157,7 +158,7 @@ export async function lookupClubContacts(organization: string): Promise<ClubCont
 
   const res = await sheets.spreadsheets.values.get({
     spreadsheetId,
-    range: `'${CONTACTS_SHEET_NAME}'!A2:E`,
+    range: `'${CONTACTS_SHEET_NAME}'!A2:F`,
   });
 
   const rows = res.data.values || [];
@@ -170,6 +171,7 @@ export async function lookupClubContacts(organization: string): Promise<ClubCont
         advisorName: row[2] || '',
         advisorEmail: row[3] || '',
         contactName: row[4] || '',
+        contactEmail: row[5] || '',
       };
     }
   }
