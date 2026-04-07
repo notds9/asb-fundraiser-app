@@ -142,8 +142,8 @@ export async function addRequest(
   return fullRequest;
 }
 
-// Sheet2 columns: A=Status, B=Organization, C=Advisor, D=Advisor Email, E=President
-const CONTACTS_SHEET_NAME = 'Sheet2';
+// Club directory columns: A=Status, B=Organization, C=Advisor, D=Advisor Email, E=President
+const CONTACTS_SHEET_NAME = process.env.CLUB_DIRECTORY_SHEET_NAME || 'Club Charters';
 
 export interface ClubContacts {
   advisorName: string;
