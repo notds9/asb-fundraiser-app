@@ -433,7 +433,7 @@ export default function RequestDetail() {
               </h2>
               {hasEmails ? (
                 <p className="text-sm text-silver-dark mb-4">
-                  This email will be sent to {[request.contactEmail, request.advisorEmail].filter(Boolean).join(' and ')}
+                  This email will be sent to {[contactEmail, advisorEmail].filter(Boolean).join(' and ')}
                 </p>
               ) : (
                 <p className="text-sm text-silver-dark mb-4">
